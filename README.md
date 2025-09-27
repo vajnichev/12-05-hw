@@ -1,4 +1,4 @@
-# Домашнее задание к занятию «Индексы»
+# Домашнее задание к занятию «Индексы» Важничев Георгий
 
 ---
 
@@ -11,7 +11,7 @@
   select SUM(data_length) sod, SUM(index_length) soi
   from INFORMATION_SCHEMA.TABLES) t1;
 ```
-![12-5-1](./hw-12-5/12-5-1.png)
+![png](https://github.com/vajnichev/12-05-hw/blob/main/IMG/12-5-1.png)
 
 ---
 
@@ -24,7 +24,7 @@ from payment p, rental r, customer c, inventory i, film f
 where date(p.payment_date) = '2005-07-30' and p.payment_date = r.rental_date and r.customer_id = c.customer_id and i.inventory_id = r.inventory_id
 ```
 - перечислите узкие места;
-![12-5-2-1](./hw-12-5/12-5-2-1.png)
+![png](https://github.com/vajnichev/12-05-hw/blob/main/IMG/12-5-2-1.png)
 Узкие места наблюдаются в момент использования оконных функций OVER и PARTITION BY, а  так же в  момент фильтрации вывода, в сравнении колонок из разных таблиц.
 - оптимизируйте запрос: внесите корректировки по использованию операторов, при необходимости добавьте индексы. Так же избыточная таблица - film.
 ```sql
@@ -37,7 +37,7 @@ join inventory i on i.inventory_id = r.inventory_id
 where date(p.payment_date) = '2005-07-30' 
 group by concat(c.last_name, ' ', c.first_name); 
 ```
-![12-5-2-2](./hw-12-5/12-5-2-2.png)
+![png](https://github.com/vajnichev/12-05-hw/blob/main/IMG/12-5-2-2.png)
 
 ---
 
